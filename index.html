@@ -9,6 +9,9 @@
 <meta property="og:description" content="売れてはいるけど、伸び悩んでいる。その商品ページを、通販の実務の目で診断します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saqto.github.io/">
+<meta property="og:image" content="https://saqto.github.io/images/banner.jpg">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -136,6 +139,32 @@
   footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
   footer a{text-decoration:none;margin-right:18px}
   footer a:hover{color:#fff}
+  .brand-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-wrap img{width:40px;height:40px;border-radius:10px}
+  /* before-after */
+  .ba{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+  .ba figure{margin:0}
+  .ba img{width:100%;height:auto;border-radius:16px;box-shadow:0 20px 44px rgba(20,33,61,.15);display:block}
+  .ba figcaption{font-size:12px;color:var(--sub);margin-top:10px;text-align:center}
+  .ba h3{font-size:22px;color:var(--navy);margin:0 0 12px;line-height:1.5}
+  .ba .big{font-size:44px;font-weight:900;color:var(--navy);line-height:1}
+  .ba .big em{font-style:normal;color:var(--orange)}
+  .ba ul{padding-left:1.2em;margin:16px 0 0;font-size:15px}
+  @media(max-width:860px){.ba{grid-template-columns:1fr}}
+  /* message */
+  .msg{background:var(--navy);color:#fff}
+  .msg .sh h2{color:#fff}
+  .msg .quote{font-size:30px;font-weight:900;line-height:1.6;text-align:center;margin:0 0 40px}
+  .msg .quote em{font-style:normal;color:var(--orange)}
+  .msg .body{max-width:760px;margin:0 auto;font-size:16px;line-height:2.1}
+  .msg .body p{margin:0 0 20px;color:rgba(255,255,255,.88)}
+  .msg .goals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 28px}
+  .msg .goals div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px;font-size:14px;line-height:1.7}
+  .msg .goals b{display:block;color:var(--orange);font-size:12px;letter-spacing:.1em;margin-bottom:4px}
+  .msg .strong{font-size:18px;font-weight:700;color:#fff;border-left:4px solid var(--orange);padding-left:16px}
+  .msg .sign{text-align:right;color:rgba(255,255,255,.7);font-size:14px}
+  @media(max-width:760px){.msg .goals{grid-template-columns:1fr 1fr}.msg .quote{font-size:22px}}
+  .avatar-img{width:140px;height:140px;border-radius:24px;display:block}
   .fbrand{font-weight:900;color:#fff;font-size:18px}
   .fbrand span{color:var(--orange)}
 </style>
@@ -143,11 +172,12 @@
 <body>
 
 <header><div class="in">
-  <a class="brand" href="#">Saqto<span>.</span><small>商品ページ診断室</small></a>
+  <a class="brand-wrap" href="#"><img src="images/logo.png" alt="Saqto"><span class="brand">Saqto<span>.</span><small>商品ページ診断室</small></span></a>
   <nav>
     <a href="#why">選ばれる理由</a>
     <a href="#plans">料金</a>
     <a href="#flow">流れ</a>
+    <a href="#message">想い</a>
     <a href="#faq">よくある質問</a>
     <a class="cta-s" href="https://line.me/R/ti/p/@580weqaw">無料で診断</a>
   </nav>
@@ -213,7 +243,20 @@
   </div>
 </div></section>
 
-<section class="cream" id="plans"><div class="in">
+<section class="cream"><div class="in">
+  <div class="sh"><div class="en">BEFORE / AFTER</div><h2>診断から改善まで、こう変わります</h2><p>架空の美容液ページで、診断と改善を試した見本です。</p></div>
+  <div class="ba">
+    <figure><img src="images/sample.jpg" alt="商品ページ診断の見本。改善前44点から改善後67点へ" loading="lazy" width="1200" height="675"><figcaption>※テスト用の架空ページです。実際の結果はお店によって異なります</figcaption></figure>
+    <div>
+      <div class="big">44点 → <em>67点</em></div>
+      <h3>直したのは、たった3つ。</h3>
+      <p>点数の低いところから、効く順に直しました。</p>
+      <ul><li>1枚目を、広告と同じ人・同じ悩みに</li><li>選び方を3択に</li><li>送料と総額を、価格の近くに</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="plans"><div class="in">
   <div class="sh"><div class="en">PLANS</div><h2>メニューと料金</h2><p>まずは無料の簡易診断から。必要な方だけ、有料版へお進みください。</p></div>
   <div class="grid g3">
     <div class="card plan">
@@ -241,7 +284,7 @@
   <p style="text-align:center;font-size:13px;color:var(--sub);margin-top:24px">モニター価格は、ビフォー・アフターの掲載にご協力いただける方が対象です（店名は伏せます）。お支払いはクレジットカード（Stripe）です。</p>
 </div></section>
 
-<section id="flow"><div class="in">
+<section class="cream" id="flow"><div class="in">
   <div class="sh"><div class="en">FLOW</div><h2>ご利用の流れ</h2><p>やりとりはすべてLINEで完結します。</p></div>
   <div class="flow">
     <div class="card"><h3>友だち追加</h3><p>LINEで「Saqto｜商品ページ診断室」を追加します。</p></div>
@@ -251,7 +294,7 @@
   </div>
 </div></section>
 
-<section class="cream"><div class="in">
+<section><div class="in">
   <div class="sh"><div class="en">OUR PROMISE</div><h2>安心してご相談いただくために</h2></div>
   <div class="grid g2">
     <div class="card promise"><div class="ck"></div><div><h3>営業の連絡はしません</h3><p>有料版のご案内は、ご希望の方にだけお送りします。</p></div></div>
@@ -261,15 +304,33 @@
   </div>
 </div></section>
 
+<section class="msg" id="message"><div class="in">
+  <div class="sh"><div class="en">MESSAGE</div><h2>Saqtoが大切にしていること</h2></div>
+  <p class="quote">表面を整えても、<br><em>利益が残らなければ</em>意味がない。</p>
+  <div class="body">
+    <img src="images/banner.jpg" alt="表面を整えるより、利益が残る判断を。" loading="lazy" width="1200" height="630" style="width:100%;height:auto;border-radius:16px;margin:0 0 32px;display:block">
+    <p>通販の現場で、何度も見てきた光景があります。ページの見た目や目先の施策には手をかけているのに、決算を見ると利益がほとんど残っていない。「これをやれば売れます」という言葉に従って動いてきたけれど、それが自分のお店の数字に合っていたのかは、誰も確かめていない。そんなお店が、本当に多いのです。</p>
+    <p>必要なのは、誰かの指示を待つことではなく、お店の方が自分で判断できるようになることだと考えています。</p>
+    <div class="goals">
+      <div><b>GOAL</b>どこを目標にしているのか</div>
+      <div><b>PLAN</b>その目標なら、この期間にどれだけやるべきか</div>
+      <div><b>1 MONTH</b>1か月後に、何が終わっていなければいけないか</div>
+      <div><b>ACTION</b>それをタスクにして、毎週ひとつずつ実行する</div>
+    </div>
+    <p>この流れを、お店の方が自分の手で回せるようになること。それが、利益が残る通販への一番の近道です。</p>
+    <p class="strong">Saqtoは、作業を代わりに引き受ける「人手」ではありません。<br>お店が正しい判断をできる状態になるまで、一緒に考える診断室です。</p>
+  </div>
+</div></section>
+
 <section><div class="in">
   <div class="sh"><div class="en">ABOUT</div><h2>運営者について</h2></div>
   <div class="card profile">
-    <div class="avatar">S<span>.</span></div>
+    <img class="avatar-img" src="images/logo.png" alt="Saqto 商品ページ診断室のロゴ">
     <div>
       <h3>見竹 哲郎</h3>
       <div class="role">Saqto（サクト）｜商品ページ診断室 運営</div>
       <p>広告・通販の現場で、商品ページづくりとCRM・リピート施策に取り組んできました。</p>
-      <p>「いいものを売っているのに、ページで損をしているお店」を一店でも減らしたい。その思いから、実務の判断基準をそのまま使える診断室をはじめました。</p>
+      <p>その実務で使ってきた判断基準を、お店の方が自分で使える形にまとめたのが、Saqtoの診断です。</p>
     </div>
   </div>
 </div></section>
