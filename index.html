@@ -5,155 +5,299 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saqto｜商品ページ診断室 - 楽天・Amazon・自社ECの商品ページを診断</title>
 <meta name="description" content="楽天・Amazon・自社ECの商品ページを、通販の実務の目で診断します。LINEでURLを送るだけ。無料の簡易診断で、点数と「まず直す3つ」をお返しします。">
+<meta property="og:title" content="Saqto｜商品ページ診断室">
+<meta property="og:description" content="売れてはいるけど、伸び悩んでいる。その商品ページを、通販の実務の目で診断します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saqto.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --navy:#14213D; --orange:#F2A541; --ink:#1f2937; --sub:#6b7280; --bg:#f7f7f5; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:"Hiragino Sans","Yu Gothic",sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
-  a { color:var(--navy); }
-  header { background:var(--navy); color:#fff; padding:16px; }
-  header .in { max-width:880px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
-  .brand { font-weight:700; font-size:22px; letter-spacing:.04em; }
-  .brand span { color:var(--orange); }
-  .brand small { display:block; font-size:12px; font-weight:400; opacity:.85; letter-spacing:0; }
-  .hero { background:var(--navy); color:#fff; padding:40px 16px 56px; }
-  .hero .in, section .in { max-width:880px; margin:0 auto; }
-  .hero h1 { font-size:28px; line-height:1.5; margin:0 0 16px; }
-  .hero p { margin:0 0 24px; opacity:.92; }
-  .btn { display:inline-block; background:var(--orange); color:var(--navy); font-weight:700; text-decoration:none; padding:14px 28px; border-radius:999px; }
-  .btn.line { background:#06C755; color:#fff; }
-  section { padding:48px 16px; }
-  section.white { background:#fff; }
-  h2 { font-size:22px; margin:0 0 20px; }
-  h2::before { content:""; display:inline-block; width:6px; height:20px; background:var(--orange); margin-right:10px; vertical-align:-3px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:20px; }
-  section.white .card { background:var(--bg); }
-  .card h3 { margin:0 0 8px; font-size:17px; }
-  .price { font-size:26px; font-weight:700; color:var(--navy); }
-  .price small { font-size:13px; font-weight:400; color:var(--sub); }
-  .tag { display:inline-block; font-size:12px; background:var(--navy); color:#fff; border-radius:4px; padding:0 8px; margin-bottom:8px; }
-  ul.check { padding-left:1.2em; margin:8px 0 0; }
-  ol.flow { padding-left:1.4em; }
-  ol.flow li { margin-bottom:8px; }
-  .note { font-size:13px; color:var(--sub); }
-  dl.faq dt { font-weight:700; margin-top:16px; }
-  dl.faq dd { margin:4px 0 0; }
-  .cta { text-align:center; background:var(--navy); color:#fff; }
-  footer { text-align:center; font-size:13px; color:var(--sub); padding:24px 16px; }
-  footer a { color:var(--sub); margin:0 8px; }
-  @media (max-width:560px) { .hero h1 { font-size:23px; } }
+  :root{--navy:#14213D;--navy2:#1d2f57;--orange:#F2A541;--cream:#FBF6EE;--ink:#1f2937;--sub:#6b7280;--line:#e7e2d9;--green:#06C755;}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.85;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .in{max-width:1040px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:900;font-size:22px;letter-spacing:.03em;color:var(--navy);text-decoration:none;line-height:1.1}
+  .brand span{color:var(--orange)}
+  .brand small{display:block;font-size:11px;font-weight:500;color:var(--sub);letter-spacing:.08em}
+  nav a{font-size:14px;text-decoration:none;color:var(--ink);margin-left:22px}
+  nav a.cta-s{background:var(--green);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700}
+  @media(max-width:760px){nav a:not(.cta-s){display:none}}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:72px 0 88px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,165,65,.25),transparent 70%)}
+  .hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.1em;color:var(--orange);border:1px solid rgba(242,165,65,.5);border-radius:999px;padding:2px 14px;margin-bottom:20px}
+  .hero h1{font-size:40px;line-height:1.45;margin:0 0 20px;font-weight:900;letter-spacing:.01em}
+  .hero h1 em{font-style:normal;color:var(--orange)}
+  .hero p.lead{font-size:16px;opacity:.9;margin:0 0 32px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;padding:16px 30px;border-radius:999px;font-size:16px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .btn.line{background:var(--green);color:#fff}
+  .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.4);margin-left:8px}
+  .micro{font-size:12px;opacity:.75;margin-top:14px}
+  /* report mock */
+  .report{background:#fff;color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+  .report .rh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+  .report .rh b{font-size:14px}
+  .report .rh span{font-size:11px;color:var(--sub)}
+  .score{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}
+  .score strong{font-size:52px;font-weight:900;color:var(--navy);line-height:1}
+  .score small{color:var(--sub)}
+  .bar{display:grid;grid-template-columns:140px 1fr 40px;white-space:nowrap;align-items:center;gap:8px;font-size:12px;margin:7px 0}
+  .bar i{display:block;height:8px;border-radius:4px;background:#eee;position:relative;overflow:hidden}
+  .bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--orange);border-radius:4px}
+  .bar em{font-style:normal;color:var(--sub);text-align:right}
+  .fix{margin-top:14px;background:var(--cream);border-radius:10px;padding:12px 14px;font-size:13px}
+  .fix b{display:block;font-size:12px;color:var(--navy);margin-bottom:4px}
+  .fix ol{margin:0;padding-left:1.2em}
+  .mock-note{font-size:11px;color:var(--sub);margin-top:10px;text-align:right}
+  @media(max-width:860px){.hero .in{grid-template-columns:1fr}.hero h1{font-size:30px}.report{transform:none}}
+  /* trust strip */
+  .strip{background:var(--cream);border-bottom:1px solid var(--line)}
+  .strip .in{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 20px}
+  .strip div{text-align:center;font-size:13px;color:var(--sub)}
+  .strip b{display:block;font-size:17px;color:var(--navy);font-weight:900}
+  @media(max-width:760px){.strip .in{grid-template-columns:repeat(2,1fr)}}
+  /* sections */
+  section{padding:88px 0}
+  section.cream{background:var(--cream)}
+  .sh{text-align:center;margin-bottom:48px}
+  .sh .en{font-size:12px;letter-spacing:.25em;color:var(--orange);font-weight:700}
+  .sh h2{font-size:30px;margin:6px 0 10px;font-weight:900;color:var(--navy)}
+  .sh p{color:var(--sub);margin:0}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+  @media(max-width:860px){.g3,.g5{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.g2,.g3,.g5{grid-template-columns:1fr}.sh h2{font-size:24px}section{padding:64px 0}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .pain{display:flex;gap:14px;align-items:flex-start}
+  .pain .ic{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+  .why .num{font-size:13px;font-weight:900;color:var(--orange);letter-spacing:.1em}
+  .why h3{font-size:19px;margin:6px 0 10px;color:var(--navy)}
+  .why p{margin:0;font-size:15px;color:#374151}
+  .block{text-align:center;padding:24px 16px}
+  .block .pt{font-size:28px;font-weight:900;color:var(--orange);line-height:1}
+  .block .pt small{font-size:13px;color:var(--sub);font-weight:500}
+  .block h3{font-size:16px;margin:10px 0 6px;color:var(--navy)}
+  .block p{font-size:13px;margin:0;color:var(--sub)}
+  /* plans */
+  .plan{position:relative;display:flex;flex-direction:column}
+  .plan.feat{border:2px solid var(--navy);box-shadow:0 18px 40px rgba(20,33,61,.12)}
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange);color:var(--navy);font-size:12px;font-weight:900;padding:3px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{margin:0;font-size:18px;color:var(--navy)}
+  .plan .for{font-size:13px;color:var(--sub);margin:2px 0 14px}
+  .plan .price{font-size:36px;font-weight:900;color:var(--navy);line-height:1.2}
+  .plan .price small{font-size:13px;font-weight:500;color:var(--sub)}
+  .plan .mon{font-size:13px;background:var(--cream);border-radius:8px;padding:6px 10px;margin:10px 0 0}
+  .plan ul{list-style:none;padding:0;margin:18px 0 0;font-size:14px;flex:1}
+  .plan li{padding:7px 0 7px 26px;border-top:1px dashed var(--line);position:relative}
+  .plan li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:6px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(-45deg)}
+  .plan .cap{font-size:12px;color:var(--sub);margin-top:14px}
+  /* flow */
+  .flow{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .flow .card{position:relative;padding-top:40px}
+  .flow .card::before{counter-increment:s;content:"STEP " counter(s);position:absolute;top:16px;left:26px;font-size:12px;font-weight:900;color:var(--orange);letter-spacing:.1em}
+  .flow h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+  .flow p{margin:0;font-size:14px;color:var(--sub)}
+  @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.flow{grid-template-columns:1fr}}
+  /* promises */
+  .promise{display:flex;gap:14px}
+  .promise .ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);position:relative}
+  .promise .ck::after{content:"";position:absolute;left:9px;top:7px;width:7px;height:11px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+  .promise h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+  .promise p{margin:0;font-size:14px;color:var(--sub)}
+  /* profile */
+  .profile{display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center}
+  .avatar{width:140px;height:140px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:42px;font-weight:900}
+  .avatar span{color:var(--orange)}
+  .profile h3{margin:0;font-size:20px;color:var(--navy)}
+  .profile .role{font-size:13px;color:var(--sub);margin-bottom:10px}
+  .profile p{margin:0 0 8px;font-size:15px}
+  @media(max-width:560px){.profile{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}}
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;position:relative;padding-right:24px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:22px;color:var(--orange)}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:#374151;font-size:15px}
+  /* final cta */
+  .final{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final .sh p{color:rgba(255,255,255,.8)}
+  footer{background:#0e1830;color:rgba(255,255,255,.7);font-size:13px;padding:36px 0}
+  footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  footer a{text-decoration:none;margin-right:18px}
+  footer a:hover{color:#fff}
+  .fbrand{font-weight:900;color:#fff;font-size:18px}
+  .fbrand span{color:var(--orange)}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="brand">Saqto<span>.</span><small>商品ページ診断室</small></div></div></header>
+
+<header><div class="in">
+  <a class="brand" href="#">Saqto<span>.</span><small>商品ページ診断室</small></a>
+  <nav>
+    <a href="#why">選ばれる理由</a>
+    <a href="#plans">料金</a>
+    <a href="#flow">流れ</a>
+    <a href="#faq">よくある質問</a>
+    <a class="cta-s" href="https://line.me/R/ti/p/@580weqaw">無料で診断</a>
+  </nav>
+</div></header>
 
 <div class="hero"><div class="in">
-  <h1>売れてはいるけど、伸び悩んでいる。<br>その商品ページ、通販の実務の目で診断します。</h1>
-  <p>楽天・Amazon・自社EC（Shopify・BASE・カラーミーなど）に対応。<br>LINEで商品ページのURLを送るだけで、無料の簡易診断をお返しします。</p>
-  <a class="btn line" href="https://line.me/R/ti/p/@580weqaw">LINEで無料診断を受ける</a>
+  <div>
+    <span class="eyebrow">楽天・Amazon・自社EC対応</span>
+    <h1>売れてはいるけど、<br>伸び悩んでいる。<br>その理由を、<br><em>点数</em>で見える化。</h1>
+    <p class="lead">通販の実務の目で、商品ページを100点満点で診断。<br>「どこから直すか」と「利益が合うか」まで、お渡しします。</p>
+    <a class="btn line" href="https://line.me/R/ti/p/@580weqaw">LINEで無料診断を受ける</a>
+    <p class="micro">URLを送るだけ／2営業日以内にお返事／営業の連絡はしません</p>
+  </div>
+  <div>
+    <div class="report" aria-label="簡易診断の見本">
+      <div class="rh"><b>簡易診断｜保湿美容液 30mL</b><span>見本・架空のお店</span></div>
+      <div class="score"><strong>44</strong><small>／100点</small></div>
+      <div class="bar"><span>入口のつながり</span><i style="--w:50%"></i><em>10/20</em></div>
+      <div class="bar"><span>分かりやすさ</span><i style="--w:50%"></i><em>10/20</em></div>
+      <div class="bar"><span>比べずに決められるか</span><i style="--w:40%"></i><em>12/30</em></div>
+      <div class="bar"><span>買いやすさ</span><i style="--w:40%"></i><em>6/15</em></div>
+      <div class="bar"><span>次も買う理由</span><i style="--w:40%"></i><em>6/15</em></div>
+      <div class="fix"><b>まず直す3つ</b><ol><li>1枚目に「誰の・どんな悩みに」を入れる</li><li>1本・2本・定期の選び方を示す</li><li>送料無料の条件を価格のすぐ下に</li></ol></div>
+      <div class="mock-note">※実際にLINEでお届けする内容の見本です</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="strip"><div class="in">
+  <div><b>100点満点</b>5ブロックで採点</div>
+  <div><b>2営業日以内</b>無料診断のお返事</div>
+  <div><b>3モール対応</b>楽天・Amazon・自社EC</div>
+  <div><b>営業なし</b>ご希望の方にだけご案内</div>
 </div></div>
 
 <section><div class="in">
-  <h2>こんなお店のための診断室です</h2>
-  <div class="cards">
-    <div class="card">昔からモールで売っていて、ページはずっと同じまま</div>
-    <div class="card">どこから直せばいいか分からない</div>
-    <div class="card">送料やセットの組み方で、取りこぼしている気がする</div>
-    <div class="card">2回目の注文につながらない</div>
+  <div class="sh"><div class="en">FOR YOU</div><h2>こんなお店のための診断室です</h2></div>
+  <div class="grid g2">
+    <div class="card pain"><div class="ic">1</div><div>昔からモールで売っていて、ページは何年も同じまま</div></div>
+    <div class="card pain"><div class="ic">2</div><div>直したいけれど、どこから手をつければいいか分からない</div></div>
+    <div class="card pain"><div class="ic">3</div><div>送料やセットの組み方で、売上を取りこぼしている気がする</div></div>
+    <div class="card pain"><div class="ic">4</div><div>新しいお客様は来るのに、2回目の注文につながらない</div></div>
   </div>
 </div></section>
 
-<section class="white"><div class="in">
-  <h2>診断で見るところ</h2>
-  <p>通販の商品ページとCRM・リピート施策の実務経験をもとに、5つのブロック・100点満点で点数をつけます。</p>
-  <div class="cards">
-    <div class="card"><h3>入口のつながり</h3>広告や検索の言葉と、1枚目の画像がつながっているか</div>
-    <div class="card"><h3>分かりやすさ</h3>誰の・どんな悩みに・何が良いかが、すぐ伝わるか</div>
-    <div class="card"><h3>比べずに決められるか</h3>セットや量の選び方に迷わないか</div>
-    <div class="card"><h3>買いやすさ</h3>送料・送料無料の条件・不安の解消が、ページ内で完結しているか</div>
-    <div class="card"><h3>次も買う理由</h3>2回目の注文やまとめ買いにつながる導線があるか</div>
+<section class="cream" id="why"><div class="in">
+  <div class="sh"><div class="en">WHY SAQTO</div><h2>Saqtoの診断が、ほかと違うところ</h2><p>文章をきれいにするだけの添削ではありません。</p></div>
+  <div class="grid g3">
+    <div class="card why"><div class="num">01</div><h3>通販の実務の判断基準</h3><p>商品ページとCRM・リピート施策の実務経験から作った判断基準で採点します。感覚ではなく、毎回同じものさしで見ます。</p></div>
+    <div class="card why"><div class="num">02</div><h3>「利益が合うか」まで計算</h3><p>楽天などの手数料・送料・原価を入れて、その改善で回収できるかを簡易PLで確かめます。売れても赤字、を防ぎます。</p></div>
+    <div class="card why"><div class="num">03</div><h3>直す順番と、直し方まで</h3><p>指摘して終わりにしません。直す順番、そのまま貼れる文章、画像の指示書、30日の改善スケジュールまでお渡しします（有料版）。</p></div>
   </div>
 </div></section>
 
 <section><div class="in">
-  <h2>メニューと料金</h2>
-  <div class="cards">
-    <div class="card">
-      <span class="tag">まずはここから</span>
-      <h3>無料の簡易診断</h3>
-      <div class="price">0円</div>
-      <ul class="check">
-        <li>総合点とブロック別の点数</li>
-        <li>まず直す3つ</li>
-        <li>売上の伸びしろ</li>
-        <li>送料無料まで、あと何円か</li>
-        <li>今週やること1つ</li>
-      </ul>
-      <p class="note">お一人さま1ページまで（直したあとの見直し1回を含みます）</p>
-    </div>
-    <div class="card">
-      <span class="tag">どう直すかまで</span>
-      <h3>有料版</h3>
-      <div class="price">9,800円 <small>税込・30日サポート</small></div>
-      <ul class="check">
-        <li>全14観点の詳しい診断レポート</li>
-        <li>30日の改善スケジュール</li>
-        <li>Canvaで作れる画像の指示書</li>
-        <li>そのまま貼れる文章セット</li>
-        <li>同梱物チラシとフォローの文面</li>
-        <li>お店の数字を入れた簡易PL表（回収できるか）</li>
-        <li>改善案の確認3回・直したあとの再診断</li>
-      </ul>
-      <p class="note">月10店まで</p>
-    </div>
-    <div class="card">
-      <span class="tag">面談つき</span>
-      <h3>上位版</h3>
-      <div class="price">49,800円 <small>税込・60日サポート</small></div>
-      <ul class="check">
-        <li>有料版の内容すべて</li>
-        <li>オンライン面談60分×2回</li>
-        <li>お店の数字をもとに、施策ごとの利益計算を仕上げます</li>
-      </ul>
-      <p class="note">月3店まで</p>
-    </div>
+  <div class="sh"><div class="en">CHECK POINTS</div><h2>診断で見る5つのブロック</h2><p>お客様が「買う」と決めるまでの順番で見ていきます。</p></div>
+  <div class="grid g5">
+    <div class="card block"><div class="pt">20<small>点</small></div><h3>入口のつながり</h3><p>広告や検索の言葉と、1枚目がつながっているか</p></div>
+    <div class="card block"><div class="pt">20<small>点</small></div><h3>分かりやすさ</h3><p>誰の・どんな悩みに・何が良いかがすぐ伝わるか</p></div>
+    <div class="card block"><div class="pt">30<small>点</small></div><h3>比べずに決められるか</h3><p>セットや量の選び方に迷わないか</p></div>
+    <div class="card block"><div class="pt">15<small>点</small></div><h3>買いやすさ</h3><p>送料・条件・不安の解消がページ内で完結しているか</p></div>
+    <div class="card block"><div class="pt">15<small>点</small></div><h3>次も買う理由</h3><p>2回目の注文やまとめ買いへの導線があるか</p></div>
   </div>
-  <p class="note">いまはモニター価格でお受けしています（有料版4,980円：先着10店／上位版29,800円：先着3店。ビフォー・アフターの掲載にご協力いただける方）。お支払いはクレジットカード（Stripe）です。</p>
 </div></section>
 
-<section class="white"><div class="in">
-  <h2>ご利用の流れ</h2>
-  <ol class="flow">
-    <li>LINEで「Saqto｜商品ページ診断室」を友だち追加</li>
-    <li>トークに、診断してほしい商品ページのURLを1つ送る</li>
-    <li>2営業日以内に、無料の簡易診断がLINEで届く</li>
-    <li>もっと詳しく知りたいときは、トークで「有料版希望」または「上位版希望」と送る</li>
-    <li>お支払いと、診断に使う数字の受け取りを確認してから、3営業日以内にレポートと実物セットをお届け</li>
-  </ol>
+<section class="cream" id="plans"><div class="in">
+  <div class="sh"><div class="en">PLANS</div><h2>メニューと料金</h2><p>まずは無料の簡易診断から。必要な方だけ、有料版へお進みください。</p></div>
+  <div class="grid g3">
+    <div class="card plan">
+      <h3>無料の簡易診断</h3><div class="for">まずは、いまの点数を知りたい方に</div>
+      <div class="price">0<small>円</small></div>
+      <ul><li>総合点とブロック別の点数</li><li>まず直す3つ</li><li>売上の伸びしろ</li><li>送料無料まで、あと何円か</li><li>今週やること1つ</li><li>直したあとの見直し1回</li></ul>
+      <div class="cap">お一人さま1ページまで</div>
+    </div>
+    <div class="card plan feat">
+      <span class="badge">おすすめ</span>
+      <h3>有料版</h3><div class="for">「どう直すか」まで手に入れたい方に</div>
+      <div class="price">9,800<small>円（税込）</small></div>
+      <div class="mon">モニター価格 4,980円（先着10店）</div>
+      <ul><li>全14観点の詳しい診断レポート</li><li>30日の改善スケジュール</li><li>Canvaで作れる画像の指示書</li><li>そのまま貼れる文章セット</li><li>同梱物チラシとフォローの文面</li><li>お店の数字を入れた簡易PL表</li><li>改善案の確認3回・再診断</li></ul>
+      <div class="cap">30日サポート／月10店まで</div>
+    </div>
+    <div class="card plan">
+      <h3>上位版</h3><div class="for">数字まで一緒に詰めたい方に</div>
+      <div class="price">49,800<small>円（税込）</small></div>
+      <div class="mon">モニター価格 29,800円（先着3店）</div>
+      <ul><li>有料版の内容すべて</li><li>オンライン面談60分×2回</li><li>施策ごとの利益計算を、お店の数字で仕上げ</li></ul>
+      <div class="cap">60日サポート／月3店まで</div>
+    </div>
+  </div>
+  <p style="text-align:center;font-size:13px;color:var(--sub);margin-top:24px">モニター価格は、ビフォー・アフターの掲載にご協力いただける方が対象です（店名は伏せます）。お支払いはクレジットカード（Stripe）です。</p>
+</div></section>
+
+<section id="flow"><div class="in">
+  <div class="sh"><div class="en">FLOW</div><h2>ご利用の流れ</h2><p>やりとりはすべてLINEで完結します。</p></div>
+  <div class="flow">
+    <div class="card"><h3>友だち追加</h3><p>LINEで「Saqto｜商品ページ診断室」を追加します。</p></div>
+    <div class="card"><h3>URLを送る</h3><p>診断してほしい商品ページのURLを1つ、トークに送ります。</p></div>
+    <div class="card"><h3>無料診断が届く</h3><p>2営業日以内に、点数と「まず直す3つ」が届きます。</p></div>
+    <div class="card"><h3>必要なら有料版へ</h3><p>「有料版希望」と送るだけ。数字を受け取ってから3営業日以内にお届けします。</p></div>
+  </div>
+</div></section>
+
+<section class="cream"><div class="in">
+  <div class="sh"><div class="en">OUR PROMISE</div><h2>安心してご相談いただくために</h2></div>
+  <div class="grid g2">
+    <div class="card promise"><div class="ck"></div><div><h3>営業の連絡はしません</h3><p>有料版のご案内は、ご希望の方にだけお送りします。</p></div></div>
+    <div class="card promise"><div class="ck"></div><div><h3>店名は外に出しません</h3><p>診断の内容を発信に使うときは、必ず事前に許可をいただきます。</p></div></div>
+    <div class="card promise"><div class="ck"></div><div><h3>誇大な表現はすすめません</h3><p>薬機法・景品表示法で問題になりそうな表現には、注意をつけてお返しします。</p></div></div>
+    <div class="card promise"><div class="ck"></div><div><h3>数字を送る前なら全額返金</h3><p>有料版をお申し込みのあとでも、診断に使う数字をお送りいただく前なら全額お返しします。</p></div></div>
+  </div>
 </div></section>
 
 <section><div class="in">
-  <h2>よくある質問</h2>
-  <dl class="faq">
-    <dt>Q. 本当に無料ですか？</dt><dd>はい。簡易診断は無料です。勝手に有料になることはありません。</dd>
-    <dt>Q. 店名が外に出ることはありますか？</dt><dd>ありません。診断の内容を発信に使うときは、必ず事前に許可をいただきます。</dd>
-    <dt>Q. 営業の連絡はきますか？</dt><dd>きません。有料版のご案内は、ご希望の方にだけお送りします。</dd>
-    <dt>Q. 広告の運用もお願いできますか？</dt><dd>診断は、商品ページとリピートなど通販の運用が中心です。広告は、有料版のなかで必要に応じてご相談をお受けします。</dd>
-    <dt>Q. 売上は必ず上がりますか？</dt><dd>診断は、通販の実務経験にもとづく改善の提案です。売上・利益の増加を保証するものではありません。</dd>
-  </dl>
+  <div class="sh"><div class="en">ABOUT</div><h2>運営者について</h2></div>
+  <div class="card profile">
+    <div class="avatar">S<span>.</span></div>
+    <div>
+      <h3>見竹 哲郎</h3>
+      <div class="role">Saqto（サクト）｜商品ページ診断室 運営</div>
+      <p>広告・通販の現場で、商品ページづくりとCRM・リピート施策に取り組んできました。</p>
+      <p>「いいものを売っているのに、ページで損をしているお店」を一店でも減らしたい。その思いから、実務の判断基準をそのまま使える診断室をはじめました。</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="cta"><div class="in">
-  <h2 style="color:#fff">まずは1ページ、無料で診断してみませんか</h2>
-  <p>URLを送るだけ。土日祝はお休みです。</p>
+<section class="cream" id="faq"><div class="in" style="max-width:800px">
+  <div class="sh"><div class="en">FAQ</div><h2>よくある質問</h2></div>
+  <details><summary>本当に無料ですか？</summary><p>はい。簡易診断は無料です。勝手に有料になることはありません。</p></details>
+  <details><summary>どのモールに対応していますか？</summary><p>楽天・Amazon・自社EC（Shopify・BASE・カラーミーなど）に対応しています。</p></details>
+  <details><summary>店名が外に出ることはありますか？</summary><p>ありません。診断の内容を発信に使うときは、必ず事前に許可をいただきます。</p></details>
+  <details><summary>何日で返ってきますか？</summary><p>無料の簡易診断は2営業日以内、有料版は数字を受け取ってから3営業日以内です（土日祝はお休み）。</p></details>
+  <details><summary>広告の運用もお願いできますか？</summary><p>診断は、商品ページとリピートなど通販の運用が中心です。広告は、有料版のなかで必要に応じてご相談をお受けします。</p></details>
+  <details><summary>売上は必ず上がりますか？</summary><p>診断は、通販の実務経験にもとづく改善の提案です。売上・利益の増加を保証するものではありません。</p></details>
+</div></section>
+
+<section class="final"><div class="in">
+  <div class="sh" style="margin-bottom:28px"><div class="en">FREE CHECK</div><h2>まずは1ページ、無料で診断してみませんか</h2><p>URLを送るだけ。2営業日以内にLINEでお返しします。</p></div>
   <a class="btn line" href="https://line.me/R/ti/p/@580weqaw">LINEで友だち追加する</a>
 </div></section>
 
-<footer>
-  <a href="tokushoho.html">特定商取引法に基づく表記</a>
-  <a href="https://line.me/R/ti/p/@580weqaw">お問い合わせ（LINE）</a>
-  <a href="mailto:saqto.shindan@gmail.com">saqto.shindan@gmail.com</a>
+<footer><div class="in">
+  <div class="fbrand">Saqto<span>.</span></div>
+  <div>
+    <a href="tokushoho.html">特定商取引法に基づく表記</a>
+    <a href="https://line.me/R/ti/p/@580weqaw">お問い合わせ（LINE）</a>
+    <a href="mailto:saqto.shindan@gmail.com">saqto.shindan@gmail.com</a>
+  </div>
   <div>© Saqto</div>
-</footer>
+</div></footer>
+
 </body>
 </html>
